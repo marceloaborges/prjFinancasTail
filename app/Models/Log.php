@@ -24,14 +24,14 @@ class Log extends Model
 
     /************************ Relationships ************************/
 
-    public function user()
-    {
-        return $this->belongsTo(User::class);
-    }
-
     public function tipo()
     {
         return $this->belongsTo(LogTipo::class, 'log_tipo_id');
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 
     /************************ Methods ************************/

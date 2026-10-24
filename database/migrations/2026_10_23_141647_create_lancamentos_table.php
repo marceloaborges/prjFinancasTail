@@ -21,10 +21,6 @@ return new class extends Migration
             $table->foreign('cartao_id')
                     ->references('id')
                     ->on('cartoes');
-            $table->integer('lancamento_tipo_id')->unsigned();
-            $table->foreign('lancamento_tipo_id')
-                    ->references('id')
-                    ->on('lancamento_tipos');
             $table->integer('plano_conta_id')->unsigned();
             $table->foreign('plano_conta_id')
                     ->references('id')

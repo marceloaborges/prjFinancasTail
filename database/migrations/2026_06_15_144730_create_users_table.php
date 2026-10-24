@@ -22,7 +22,7 @@ return new class extends Migration
             $table->boolean('access')->default(0);
             $table->integer('tentativas')->default(0)->nullable();
             $table->date('ultimo_login')->nullable()->default(now());
-            $table->boolean('two_factor_required')->default(true);
+            $table->boolean('two_factor_required')->default(false);
             $table->integer('user_add')->nullable();
             $table->integer('user_upd')->nullable();
             $table->timestamps();
