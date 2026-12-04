@@ -1,3 +1,4 @@
+{{-- meus componentes index --}}
 @props([
     'title' => 'Listagem',
     'id' => 'default',
@@ -6,7 +7,8 @@
     'filtros' => null, 
     'acoes' => null,
     'pagination' => null,
-    'card' => true
+    'card' => true,
+    'expandable' => false, // Define se a tabela possui linhas expansíveis
 ])
 
 <div class="grid grid-cols-1">
@@ -68,12 +70,21 @@
                     --}}
                     <thead class="sticky top-0 z-10 bg-gray-50 dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700">
                         <tr>
+                            @if($expandable)
+                                <th class="w-10 p-3"></th>
+                            @endif
                             {{ $thead }}
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                    @if($expandable)
+                        {{-- Cada linha expansível controla seu próprio tbody --}}
                         {{ $body }}
-                    </tbody>
+                    @else
+                        {{-- Tabela convencional --}}
+                        <tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+                            {{ $body }}
+                        </tbody>
+                    @endif
                 </table>
             </div>
 

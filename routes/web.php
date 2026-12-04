@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Painel\CargoController;
+use App\Http\Controllers\Painel\PlanoContaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Painel\UserController;
 use App\Http\Controllers\Log\LogController;
@@ -15,10 +15,12 @@ Route::middleware(['auth','verified','check2fa'])
 
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-        Route::resource('cargos', CargoController::class)->only(['index', 'store', 'update', 'destroy']);
+        // Route::resource('cargos', CargoController::class)->only(['index', 'store', 'update', 'destroy']);
         // Route::resource('cargos', CargoController::class)->except(['create', 'edit', 'show']);
 
         Route::resource('logs', LogController::class)->only(['index']);
+
+        Route::resource('plano-contas', PlanoContaController::class)->only(['index','store','update','destroy']);
 
         Route::resource('users', UserController::class);
 
@@ -39,11 +41,22 @@ Route::middleware(['auth','verified','check2fa'])
 
 
 // 🔓 ROTAS DO 2FA (O usuário precisa estar logado, mas elas ficam ANTES do middleware)
-Route::middleware(['auth'])->prefix('painel/2fa')->name('painel.2fa.')->group(function () {
+Route::middleware(['auth'])
+    ->prefix('painel/2fa')
+    ->name('painel.2fa.')
+    ->group(function () {
     
     // Passando o caminho completo da classe para evitar erros de Target Class
     Route::get('/', [\App\Http\Controllers\Painel\TwoFactorController::class, 'index'])->name('index');
     Route::post('/verificar', [\App\Http\Controllers\Painel\TwoFactorController::class, 'verificar'])->name('verificar');
+
+
+
+    
+
+
+
+
     
 });
 

@@ -13,7 +13,6 @@ class PlanoConta extends Model
         'plano_conta_classificacao_id',
         'operacao_id',
         'descricao',
-        'saldo_inicial',
         'active',
     ];
 
@@ -33,7 +32,6 @@ class PlanoConta extends Model
     protected function casts(): array
     {
         return [
-            'saldo_inicial' => MoneyCast::class,
             'active'        => 'boolean',
         ];
     }

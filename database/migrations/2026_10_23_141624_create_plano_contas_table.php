@@ -26,7 +26,6 @@ return new class extends Migration
                     ->references('id')
                     ->on('operacoes');
             $table->string('descricao',100)->unique();
-            $table->double('saldo_inicial',10,2);
             $table->boolean('active')->default(1)->nullable();
             $table->integer('user_add')->nullable();
             $table->integer('user_upd')->nullable();

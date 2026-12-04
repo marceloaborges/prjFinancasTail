@@ -36,7 +36,7 @@ class PlanoContaClassificacao extends Model
 
     public function planoContas()
     {
-        return $this->hasMany(PlanoConta::class);
+        return $this->hasMany(PlanoConta::class)->orderBy('descricao');
     }
 
     public function userAdd()
@@ -55,6 +55,7 @@ class PlanoContaClassificacao extends Model
     {
         return $query
             ->with(['planoContas'])
+            ->withCount('planoContas')
             ->when(isset($filter['descricao']), function($query) use ($filter){
                 $query->where('descricao', 'LIKE', '%' . $filter['descricao'] . '%');
             })

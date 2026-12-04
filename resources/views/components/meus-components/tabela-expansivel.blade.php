@@ -1,3 +1,4 @@
+{{-- meus componentes tabela-expansivel --}}
 @props([
     'card' => true,
     'striped' => false,
@@ -5,7 +6,7 @@
 
 <div @class([
     'w-full overflow-hidden text-sm',
-    'border border-stroke dark:border-strokedark bg-white dark:bg-boxdark shadow-default mt-2' => $card,
+    'bg-white dark:bg-boxdark shadow-default mt-2' => $card,
 ])>
     <div class="max-w-full overflow-x-auto">
         <table class="w-full table-auto text-left border-collapse">
