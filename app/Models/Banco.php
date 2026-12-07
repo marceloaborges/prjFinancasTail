@@ -48,12 +48,17 @@ class Banco extends Model
         return $this->hasMany(User::class);
     }
 
+    public function contas()
+    {
+        return $this->hasMany(Conta::class);
+    }
+
     /************************ Methods ************************/
 
     public function scopeSearch($query, $filter = NULL)
     {
         $data = $query
-            ->with(['users'])
+            ->with(['contas'])
             ->when(isset($filter['codigo']), function($query) use ($filter){
                 $query->where('codigo', 'LIKE', '%' . $filter['codigo'] . '%');                        
             })
@@ -63,7 +68,7 @@ class Banco extends Model
             ->when(filled($filter['active'] ?? null) || ($filter['active'] ?? null) === '0', function($query) use ($filter) {
                 $query->where('active', $filter['active']);
             })
-            ->orderBy('desc');
+            ->orderBy('descricao');
         return $data;
     } 
 }

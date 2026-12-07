@@ -65,3 +65,4 @@ VALUES
 	(NULL, 'Despesas Operacionais', '1', '1', NULL, '2026-10-24 10:40:43', NULL),
 	(NULL, 'Despesas Administrativas', '1', '1', NULL, '2026-10-24 10:40:43', NULL),
 	(NULL, 'Despesas com Pessoal', '1', '1', NULL, '2026-10-24 10:40:43', NULL);
+

@@ -13,6 +13,7 @@ class Lancamento extends Model
         'cartao_id',
         'plano_conta_id',
         'conta_id',
+        'participante_id',
         'data_operacao',
         'data_vencimento',
         'data_pagamento',
@@ -76,6 +77,11 @@ class Lancamento extends Model
         return $this->belongsTo(FormaPagto::class, 'forma_pagto_id');
     }
 
+    public function participante()
+    {
+        return $this->belongsTo(Participante::class);
+    }
+
     public function planoConta()
     {
         return $this->belongsTo(PlanoConta::class);
@@ -111,6 +117,9 @@ class Lancamento extends Model
             })
             ->when(!empty($filter['conta_id']), function($query) use ($filter){
                 $query->where('conta_id', $filter['conta_id']);
+            })
+            ->when(!empty($filter['participante_id']), function($query) use ($filter){
+                $query->where('participante_id', $filter['participante_id']);
             })
             ->when(filled($filter['consolidada'] ?? null) || ($filter['consolidada'] ?? null) === '0', function($query) use ($filter){
                 $query->where('consolidada', $filter['consolidada']);

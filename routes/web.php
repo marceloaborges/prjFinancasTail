@@ -1,6 +1,10 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Painel\BancoController;
+use App\Http\Controllers\Painel\BandeiraController;
+use App\Http\Controllers\Painel\ContaController;
+use App\Http\Controllers\Painel\FormaPagtoController;
 use App\Http\Controllers\Painel\PlanoContaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Painel\UserController;
@@ -21,6 +25,14 @@ Route::middleware(['auth','verified','check2fa'])
         Route::resource('logs', LogController::class)->only(['index']);
 
         Route::resource('plano-contas', PlanoContaController::class)->only(['index','store','update','destroy']);
+
+        Route::resource('bandeiras', BandeiraController::class)->only(['index','store','update','destroy']);
+
+        Route::resource('forma-pagtos', FormaPagtoController::class)->only(['index','store','update','destroy']);
+
+        Route::resource('bancos', BancoController::class)->only(['index','store','update','destroy']);
+
+        Route::resource('contas', ContaController::class)->only(['index','store','update','destroy']);
 
         Route::resource('users', UserController::class);
 

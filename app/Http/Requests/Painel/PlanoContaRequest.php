@@ -52,10 +52,10 @@ class PlanoContaRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'plano_conta_classificacao_id' => 'classificação',
-            'operacao_id'                 => 'operação',
-            'plano_conta_tipo_id'         => 'tipo',
-            'descricao'                   => 'descrição',
+            'plano_conta_classificacao_id'  => 'classificação',
+            'operacao_id'                   => 'operação',
+            'plano_conta_tipo_id'           => 'tipo',
+            'descricao'                     => 'descrição',
         ];
     }
 }

@@ -29,6 +29,10 @@ return new class extends Migration
             $table->foreign('conta_id')
                     ->references('id')
                     ->on('contas');
+            $table->integer('participante_id')->unsigned();
+            $table->foreign('participante_id')
+                    ->references('id')
+                    ->on('participantes');
             $table->date('data_operacao');
             $table->date('data_vencimento');
             $table->date('data_pagamento')->nullable();           
