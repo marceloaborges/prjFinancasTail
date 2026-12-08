@@ -22,17 +22,18 @@ Route::middleware(['auth','verified','check2fa'])
         // Route::resource('cargos', CargoController::class)->only(['index', 'store', 'update', 'destroy']);
         // Route::resource('cargos', CargoController::class)->except(['create', 'edit', 'show']);
 
-        Route::resource('logs', LogController::class)->only(['index']);
-
-        Route::resource('plano-contas', PlanoContaController::class)->only(['index','store','update','destroy']);
-
-        Route::resource('bandeiras', BandeiraController::class)->only(['index','store','update','destroy']);
-
-        Route::resource('forma-pagtos', FormaPagtoController::class)->only(['index','store','update','destroy']);
 
         Route::resource('bancos', BancoController::class)->only(['index','store','update','destroy']);
 
+        Route::resource('bandeiras', BandeiraController::class)->only(['index','store','update','destroy']);
+
         Route::resource('contas', ContaController::class)->only(['index','store','update','destroy']);
+
+        Route::resource('forma-pagtos', FormaPagtoController::class)->only(['index','store','update','destroy']);
+
+        Route::resource('logs', LogController::class)->only(['index']);
+
+        Route::resource('plano-contas', PlanoContaController::class)->only(['index','store','update','destroy']);
 
         Route::resource('users', UserController::class);
 

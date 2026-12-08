@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Log;
 
 class FormaPagtoController extends Controller
 {
+    private $pagination = 10; 
+
     public function index(Request $request)
     {
         // 1. Abordagem defensiva (Early Return): Se não tem permissão, barra logo de cara.
@@ -48,7 +50,9 @@ class FormaPagtoController extends Controller
         }
 
         $filter = $request->except('_token');
-        $formas = FormaPagto::search($filter)->get();
+        $formas = FormaPagto::search($filter)
+            ->paginate($this->pagination)
+            ->withQueryString();
 
         return view('painel.forma-pagto.index', compact('formas'));
     }

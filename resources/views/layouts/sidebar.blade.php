@@ -1,4 +1,3 @@
-
 @php
     use App\Helpers\MenuHelper;
     $menuGroups = MenuHelper::getMenuGroups();
@@ -176,11 +175,25 @@
                                             <ul class="mt-2 space-y-1 ml-9">
                                                 @foreach ($item['subItems'] as $subItem)
                                                     <li>
-                                                        <a href="{{ $subItem['path'] }}" class="menu-dropdown-item"
+                                                        <a href="{{ $subItem['path'] }}"
+                                                            class="menu-dropdown-item flex items-center gap-2"
                                                             :class="isActive('{{ $subItem['path'] }}') ?
                                                                 'menu-dropdown-item-active' :
                                                                 'menu-dropdown-item-inactive'">
-                                                            {{ $subItem['name'] }}
+
+                                                            {{-- Ícone do subitem (opcional) --}}
+                                                            @if (!empty($subItem['icon']))
+                                                                <span class="shrink-0 [&>svg]:w-4 [&>svg]:h-4">
+                                                                    {!! MenuHelper::getIconSvg($subItem['icon']) !!}
+                                                                </span>
+                                                            @endif
+
+                                                            {{-- Nome --}}
+                                                            <span>
+                                                                {{ $subItem['name'] }}
+                                                            </span>
+
+                                                            {{-- Badges --}}
                                                             <span class="flex items-center gap-1 ml-auto">
                                                                 @if (!empty($subItem['new']))
                                                                     <span
@@ -190,6 +203,7 @@
                                                                         new
                                                                     </span>
                                                                 @endif
+
                                                                 @if (!empty($subItem['pro']))
                                                                     <span
                                                                         :class="isActive('{{ $subItem['path'] }}') ?

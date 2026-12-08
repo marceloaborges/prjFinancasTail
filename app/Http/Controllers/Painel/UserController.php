@@ -16,7 +16,7 @@ use Exception;
 
 class UserController extends Controller
 {
-    private $pagination = 1; 
+    private $pagination = 10; 
     /**
      * Display a listing of the resource.
      */
