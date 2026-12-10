@@ -97,21 +97,21 @@ class MenuHelper
             [
                 'name' => 'Parâmetros',
                 'icon' => 'sliders-horizontal',
-                'subItems' => [
+                'subItems' => [  
                     [
-                        'icon' => 'wallet',
-                        'name' => 'Formas de pagamento',
-                        'path' => '/painel/forma-pagtos',
-                    ],
+                        'icon' => 'landmark',
+                        'name' => 'Bandeiras',
+                        'path' => '/painel/bandeiras',
+                    ],                  
                     [
                         'icon' => 'credit-card',
                         'name' => 'Cartões de crédito',
                         'path' => '/painel/cartoes',
-                    ],
+                    ],                    
                     [
-                        'icon' => 'landmark',
-                        'name' => 'Contas bancárias',
-                        'path' => '/painel/contas',
+                        'icon' => 'wallet',
+                        'name' => 'Formas de pagamento',
+                        'path' => '/painel/forma-pagtos',
                     ],
                 ],
             ],

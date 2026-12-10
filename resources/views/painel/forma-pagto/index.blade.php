@@ -5,8 +5,8 @@
     <x-meus-components.index 
         title="Formas Pagto" 
         id="formas" 
-        heightClosed="235px" 
-        heightOpened="320px"
+        heightClosed="230px" 
+        heightOpened="312px"
         action="{{ route('painel.forma-pagtos.index') }}" 
         method="GET"
     >
@@ -42,8 +42,8 @@
                             
                             <button 
                                 type="button" 
-                                {{-- Dispara o evento 'carregar-edicao-forma-pagto' enviando os dados limpos do objeto --}}
-                                @click="$dispatch('carregar-edicao-forma-pagto', { 
+                                {{-- Dispara o evento 'carregar-edicao-forma' enviando os dados limpos do objeto --}}
+                                @click="$dispatch('carregar-edicao-forma', { 
                                     id: {{ $forma->id }}, 
                                     descricao: '{{ addslashes($forma->descricao) }}', 
                                     active: {{ $forma->active == 1 ? 'true' : 'false' }} {{-- FORÇA BOOLEANO PURO --}}

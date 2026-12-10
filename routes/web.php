@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Painel\BancoController;
 use App\Http\Controllers\Painel\BandeiraController;
+use App\Http\Controllers\Painel\CartaoController;
 use App\Http\Controllers\Painel\ContaController;
 use App\Http\Controllers\Painel\FormaPagtoController;
 use App\Http\Controllers\Painel\PlanoContaController;
@@ -26,6 +27,8 @@ Route::middleware(['auth','verified','check2fa'])
         Route::resource('bancos', BancoController::class)->only(['index','store','update','destroy']);
 
         Route::resource('bandeiras', BandeiraController::class)->only(['index','store','update','destroy']);
+
+        Route::resource('cartoes', CartaoController::class)->only(['index','store','update','destroy']);
 
         Route::resource('contas', ContaController::class)->only(['index','store','update','destroy']);
 
