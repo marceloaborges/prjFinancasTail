@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreign('conta_tipo_id')
                     ->references('id')
                     ->on('conta_tipos');
-            $table->integer('banco_id')->unsigned();
+            $table->integer('banco_id')->unsigned()->nullable();
             $table->foreign('banco_id')
                     ->references('id')
                     ->on('bancos');

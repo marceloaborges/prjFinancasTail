@@ -23,7 +23,7 @@ class ContaRequest extends FormRequest
     {
         return [
             'conta_tipo_id' => ['required', 'integer', 'exists:conta_tipos,id'],
-            'banco_id'      => ['required', 'integer', 'exists:bancos,id'],
+            'banco_id'      => ['nullable', 'integer', 'exists:bancos,id'],
             'user_id'       => ['required', 'integer', 'exists:users,id'],
             'agencia'       => ['nullable', 'string', 'max:20'],
             'conta'         => ['nullable', 'string', 'max:20'],

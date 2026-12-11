@@ -39,6 +39,18 @@ class MenuHelper
                 'path' => '/painel/dashboard',
             ],
             [
+                'icon' => 'landmark',
+                'name' => 'Bancos',
+                'path' => '/painel/bancos?clear=1',
+                'canany' => ['visualizar_bancos'],
+            ],
+            [
+                'icon' => 'wallet',
+                'name' => 'Contas',
+                'path' => '/painel/contas?clear=1',
+                'canany' => ['visualizar_contas'],
+            ],
+            [
                 'icon' => 'ui-elements',
                 'name' => 'Contas Contábeis',
                 'path' => '/painel/plano-contas?clear=1',

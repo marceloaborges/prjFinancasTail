@@ -48,8 +48,8 @@
 
             <!-- Logo (mobile only) -->
             <a href="/" class="xl:hidden lg:hidden">
-                <img class="dark:hidden" src="/images/logo/logo-mobile.png" alt="Logo" />
-                <img class="hidden dark:block" src="/images/logo/logo-mobile.png" alt="Logo" />
+                <img class="dark:hidden" src="/images/logo/logo-icon.png" alt="Logo" />
+                <img class="hidden dark:block" src="/images/logo/logo-icone.png" alt="Logo" />
             </a>
 
             <!-- Application Menu Toggle (mobile only) -->

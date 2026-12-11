@@ -4,7 +4,7 @@
         title="Cadastrando . . ." 
         label="Novo"
         :action="route('painel.cartoes.store')"
-        :maxWidth="'3xl'"
+        :maxWidth="'5xl'"
     >
         @csrf
         <input type="hidden" name="validationReturn" value="create-cartao">

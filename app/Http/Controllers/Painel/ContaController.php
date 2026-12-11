@@ -134,28 +134,33 @@ class ContaController extends Controller
         try {
             $conta = Conta::findOrFail($id);
 
-            // 2. Validação de Regra de Negócio: Bloqueia se houver vínculos
-            if ($this->contaPossuiVinculos($conta)) {
-                sweetalert()->toast(true, 'top-end', false)
-                    ->timer(2500)
-                    ->showCloseButton(true)
-                    ->addWarning('Item não pode ser atualizado pois possui lançamentos, extratos ou cartões vinculados!');
+            $temLancamentos = $conta->lancamentos()->count() > 0;
+            if ($temLancamentos) {
+                $saldoAtual = number_format((float) $conta->saldo_inicial, 2, ',', '.');
+                $saldoNovo = $this->normalizarValorMonetario($data['saldo_inicial'] ?? null);
 
-                LogService::warning(
-                    'UPDATE_BLOCKED_HAS_VINCULOS',
-                    'Tentativa de atualizar uma conta com vínculos.',
-                    $conta,
-                    [
-                        'lancamentos_count' => $conta->lancamentos()->count(),
-                        'extratos_count'    => $conta->extratos()->count(),
-                        'cartoes_count'     => $conta->cartoes()->count(),
-                        'payload_tentado'   => $data,
-                    ]
-                );
+                if ($saldoNovo !== $saldoAtual) {
+                    sweetalert()->toast(true, 'top-end', false)
+                        ->timer(3000)
+                        ->showCloseButton(true)
+                        ->addWarning('O saldo inicial não pode ser alterado pois a conta possui lançamentos vinculados!');
 
-                Log::warning(auth()->user()->name . ' - Tentou Atualizar uma conta com vínculos', ['Method' => __METHOD__, 'Data' => $data]);
+                    LogService::warning(
+                        'UPDATE_BLOCKED_SALDO_INICIAL',
+                        'Tentativa de alterar saldo inicial de conta com lançamentos vinculados.',
+                        $conta,
+                        [
+                            'lancamentos_count' => $conta->lancamentos()->count(),
+                            'saldo_atual'       => $saldoAtual,
+                            'saldo_novo'        => $saldoNovo,
+                            'payload_tentado'   => $data,
+                        ]
+                    );
 
-                return redirect()->back();
+                    Log::warning(auth()->user()->name . ' - Tentou alterar saldo inicial de conta com lançamentos', ['Method' => __METHOD__, 'Data' => $data]);
+
+                    return redirect()->back();
+                }
             }
 
             $antes = $conta->toArray();
@@ -338,5 +343,24 @@ class ContaController extends Controller
         return $conta->lancamentos()->count() > 0
             || $conta->extratos()->count() > 0
             || $conta->cartoes()->count() > 0;
+    }
+
+    private function normalizarValorMonetario($valor): ?string
+    {
+        if ($valor === null) {
+            return null;
+        }
+
+        $valor = trim((string) $valor);
+        if ($valor === '') {
+            return null;
+        }
+
+        if (str_contains($valor, ',')) {
+            $valor = str_replace('.', '', $valor);
+            $valor = str_replace(',', '.', $valor);
+        }
+
+        return number_format((float) $valor, 2, ',', '.');
     }
 }
