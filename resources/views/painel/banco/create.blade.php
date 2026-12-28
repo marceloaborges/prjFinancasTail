@@ -4,7 +4,7 @@
         title="Cadastrando . . ." 
         label="Novo"
         :action="route('painel.bancos.store')"
-        :maxWidth="'2xl'"
+        :maxWidth="'3xl'"
     >
         @csrf
         <input type="hidden" name="validationReturn" value="create-banco">

@@ -15,7 +15,7 @@
         name="descricao" 
         label="Descrição" 
         placeholder="Ex: Banco do Brasil" 
-        col="col-span-12 md:col-span-8" 
+        col="col-span-12" 
         x-model="descricao"
         required 
     />

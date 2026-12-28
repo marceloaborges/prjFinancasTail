@@ -6,6 +6,7 @@ use App\Http\Controllers\Painel\BandeiraController;
 use App\Http\Controllers\Painel\CartaoController;
 use App\Http\Controllers\Painel\ContaController;
 use App\Http\Controllers\Painel\FormaPagtoController;
+use App\Http\Controllers\Painel\ParticipanteController;
 use App\Http\Controllers\Painel\PlanoContaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Painel\UserController;
@@ -35,6 +36,9 @@ Route::middleware(['auth','verified','check2fa'])
         Route::resource('forma-pagtos', FormaPagtoController::class)->only(['index','store','update','destroy']);
 
         Route::resource('logs', LogController::class)->only(['index']);
+
+        Route::resource('participantes', ParticipanteController::class)->only(['index', 'store', 'show', 'update', 'destroy']);
+        Route::get('participantes-select/buscar', [ParticipanteController::class, 'buscarSelect'])->name('participantes.buscar-select');
 
         Route::resource('plano-contas', PlanoContaController::class)->only(['index','store','update','destroy']);
 

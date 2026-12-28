@@ -7,7 +7,13 @@
     $currentPath = request()->path();
 @endphp
 
-<aside id="sidebar" class="fixed flex flex-col mt-0 top-0 px-5 left-0 bg-white dark:bg-gray-900 dark:border-gray-800 text-gray-900 h-screen transition-all duration-300 ease-in-out z-99999 border-r border-gray-200"
+<aside id="sidebar"
+    class="fixed flex flex-col mt-0 top-0 px-5 left-0
+    bg-[#061B43] dark:bg-[#030D20]
+    text-white h-screen
+    transition-all duration-300 ease-in-out
+    z-99999 border-r border-[#123D78]
+    dark:border-[#10294A] overflow-hidden"
     x-data="{
         openSubmenus: {},
         init() {
@@ -68,8 +74,38 @@
     }"
     @mouseenter="if (!$store.sidebar.isExpanded) $store.sidebar.setHovered(true)"
     @mouseleave="$store.sidebar.setHovered(false)">
+
+    <!-- Background decorativo Connectta -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
+
+        <!-- Imagem tecnológica inferior -->
+        <div class="absolute bottom-0 left-0 w-full h-[38%]"
+             style="
+                background-image: url('/images/backgrounds/connectta-sidebar-bg.png');
+                background-position: center bottom;
+                background-repeat: no-repeat;
+                background-size: cover;
+             ">
+        </div>
+
+        <!-- Gradiente para preservar a leitura -->
+        <div id="sidebar-background-overlay"
+             class="absolute inset-0"
+             style="
+                background: linear-gradient(
+                    to bottom,
+                    #061B43 0%,
+                    rgba(6, 27, 67, 0.97) 48%,
+                    rgba(6, 27, 67, 0.72) 75%,
+                    rgba(6, 27, 67, 0.35) 100%
+                );
+             ">
+        </div>
+
+    </div>
+
     <!-- Logo Section -->
-    <div class="pt-2 pb-2 flex items-center"
+    <div class="relative z-10 pt-2 pb-2 flex items-center"
          :class="(!$store.sidebar.isExpanded && !$store.sidebar.isHovered && !$store.sidebar.isMobileOpen) ?
                  'justify-center' :
                  'justify-center px-6'"> {{-- ⚡ Alterado para justify-center e adicionado padding lateral opcional --}}
@@ -102,7 +138,7 @@
     </div>
 
     <!-- Navigation Menu -->
-    <div class="flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar">
+    <div class="relative z-10 flex flex-col overflow-y-auto duration-300 ease-linear no-scrollbar min-h-0">
         <nav class="mb-6">
             <div class="flex flex-col gap-4">
                 @foreach ($menuGroups as $groupIndex => $menuGroup)
@@ -263,3 +299,125 @@
 
 <!-- Mobile Overlay -->
 <div x-show="$store.sidebar.isMobileOpen" @click="$store.sidebar.setMobileOpen(false)" class="fixed z-50 h-screen w-full bg-gray-900/50"></div>
+
+
+<style>
+    /* Textos dos menus */
+    #sidebar .menu-item {
+        color: #E2EEFF;
+    }
+
+    /* Menu inativo */
+    #sidebar .menu-item-inactive {
+        color: #CBD9ED !important;
+        background: transparent;
+    }
+
+    #sidebar .menu-item-inactive:hover {
+        color: #FFFFFF !important;
+        background: rgba(0, 145, 255, 0.16) !important;
+    }
+
+    /* Menu ativo */
+    #sidebar .menu-item-active {
+        color: #FFFFFF !important;
+        background: linear-gradient(
+            90deg,
+            #0755C9,
+            #0879E8
+        ) !important;
+        border-radius: 8px;
+    }
+
+    /* Ícones */
+    #sidebar .menu-item-icon-inactive {
+        color: #A9C7EB !important;
+    }
+
+    #sidebar .menu-item-icon-active {
+        color: #FFFFFF !important;
+    }
+
+    /* Submenus */
+    #sidebar .menu-dropdown-item-inactive {
+        color: #B9CCE5 !important;
+    }
+
+    #sidebar .menu-dropdown-item-inactive:hover {
+        color: #FFFFFF !important;
+    }
+
+    #sidebar .menu-dropdown-item-active {
+        color: #39C8FF !important;
+    }
+
+    /* ==========================================
+       CONNECTTA SIDEBAR - DARK MODE
+    ========================================== */
+
+    /* Fundo */
+    .dark #sidebar {
+        background-color: #030D20;
+        border-color: #10294A;
+    }
+
+    /* Gradiente */
+    .dark #sidebar-background-overlay {
+        background: linear-gradient(
+            to bottom,
+            #030D20 0%,
+            rgba(3, 13, 32, 0.98) 48%,
+            rgba(3, 13, 32, 0.82) 75%,
+            rgba(3, 13, 32, 0.55) 100%
+        ) !important;
+    }
+
+    /* Menus inativos */
+    .dark #sidebar .menu-item-inactive {
+        color: #B8C9DF !important;
+        background: transparent !important;
+    }
+
+    .dark #sidebar .menu-item-inactive:hover {
+        color: #FFFFFF !important;
+        background: rgba(0, 145, 255, 0.20) !important;
+    }
+
+    /* Menu ativo */
+    .dark #sidebar .menu-item-active {
+        color: #FFFFFF !important;
+        background: linear-gradient(
+            90deg,
+            #0645A5,
+            #075FC5
+        ) !important;
+    }
+
+    /* Ícones */
+    .dark #sidebar .menu-item-icon-inactive {
+        color: #8EACD2 !important;
+    }
+
+    .dark #sidebar .menu-item-icon-active {
+        color: #FFFFFF !important;
+    }
+
+    /* Submenus */
+    .dark #sidebar .menu-dropdown-item-inactive {
+        color: #AFC2DC !important;
+    }
+
+    .dark #sidebar .menu-dropdown-item-inactive:hover {
+        color: #FFFFFF !important;
+    }
+
+    .dark #sidebar .menu-dropdown-item-active {
+        color: #39C8FF !important;
+    }
+
+    /* Títulos dos grupos */
+    .dark #sidebar h2 {
+        color: #829BB9;
+    }
+    
+</style>

@@ -5,8 +5,8 @@
     <x-meus-components.index
         title="Plano de Contas"
         id="plano-contas"
-        heightClosed="235px"
-        heightOpened="320px"
+        heightClosed="218px"
+        heightOpened="300px"
         expandable
         card
     >

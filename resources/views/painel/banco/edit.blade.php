@@ -2,7 +2,7 @@
 <x-meus-components.modal 
     id="edit-banco" 
     title="Editando . . ." 
-    maxWidth="2xl" 
+    maxWidth="3xl" 
     align="center"
 >
     <div 

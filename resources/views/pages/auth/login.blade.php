@@ -14,7 +14,7 @@
         {{-- Camada de contraste --}}
         <div class="absolute inset-0 bg-gradient-to-r
                     from-blue-950/90 via-blue-950/65 to-blue-950/10
-                    dark:from-slate-950/95 dark:via-slate-950/75 dark:to-slate-950/20">
+                    dark:from-slate-950 dark:via-slate-950/90 dark:to-slate-950/50">
         </div>
 
         {{-- Conteúdo principal --}}
@@ -28,17 +28,18 @@
 
                     <div class="mb-10 text-center">
 
-                        <img src="{{ asset('images/logo/logo-login.png') }}" alt="Connectta" class="mx-auto mb-3 h-20 w-auto">
+                        <img src="{{ asset('images/logo/logo-login.png') }}" alt="Connectta" class="mx-auto mb-3 h-50 w-auto">
 
-                        <h1 class="text-3xl font-bold tracking-wide text-white">
-                            Conhecimento e tecnologia
+                        <h1 class="text-2xl font-bold tracking-wide text-white">
+                            Desenvolvimento de sistemas sob demanda.
                         </h1>
 
-                        <p class="mt-3 text-sm text-blue-100/80">
-                            Desenvolvimento de sistemas sob demanda.
-                        </p>
+                        {{-- <p class="mt-3 text-sm text-blue-100/80">
+                            Conhecimento e tecnologia
+                            
+                        </p> --}}
 
-                        <div class="mx-auto mt-5 h-1 w-16 rounded-full bg-cyan-500"></div>
+                        {{-- <div class="mx-auto mt-5 h-1 w-16 rounded-full bg-cyan-500"></div> --}}
 
                     </div>
 

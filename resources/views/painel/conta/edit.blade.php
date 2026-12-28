@@ -2,7 +2,7 @@
 <x-meus-components.modal 
     id="edit-conta" 
     title="Editando . . ." 
-    maxWidth="3xl" 
+    maxWidth="5xl" 
     align="center"
 >
     <div 

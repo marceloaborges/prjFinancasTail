@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Participante extends Model
 {
     protected $table = 'participantes';
+
     protected $fillable = [
         'nome',
         'documento',
@@ -25,11 +26,11 @@ class Participante extends Model
     {
         parent::boot();
 
-        self::creating(function($model){
+        self::creating(function ($model) {
             $model->user_add = Auth()->User()->id;
         });
 
-        self::updating(function($model){
+        self::updating(function ($model) {
             $model->user_upd = Auth()->User()->id;
         });
     }
@@ -58,20 +59,26 @@ class Participante extends Model
 
     /************************ Methods ************************/
 
-    public function scopeSearch($query, $filter = NULL)
+    public function scopeSearch($query, $filter = null)
     {
         return $query
-            ->with(['cidade'])
-            ->when(isset($filter['nome']), function($query) use ($filter){
+            ->with(['cidade.estado'])
+            ->when(!empty($filter['nome']), function ($query) use ($filter) {
                 $query->where('nome', 'LIKE', '%' . $filter['nome'] . '%');
             })
-            ->when(isset($filter['documento']), function($query) use ($filter){
-                $query->where('documento', 'LIKE', '%' . $filter['documento'] . '%');
+            ->when(!empty($filter['documento']), function ($query) use ($filter) {
+                $documento = preg_replace('/\D/', '', $filter['documento']);
+                $query->where(function ($q) use ($filter, $documento) {
+                    $q->where('documento', 'LIKE', '%' . $filter['documento'] . '%');
+                    if (!empty($documento)) {
+                        $q->orWhere('documento', 'LIKE', '%' . $documento . '%');
+                    }
+                });
             })
-            ->when(isset($filter['email']), function($query) use ($filter){
+            ->when(!empty($filter['email']), function ($query) use ($filter) {
                 $query->where('email', 'LIKE', '%' . $filter['email'] . '%');
             })
-            ->when(!empty($filter['cidade_id']), function($query) use ($filter){
+            ->when(!empty($filter['cidade_id']), function ($query) use ($filter) {
                 $query->where('cidade_id', $filter['cidade_id']);
             })
             ->orderBy('nome');

@@ -13,10 +13,14 @@ return new class extends Migration
     {
         Schema::create('extratos', function (Blueprint $table) {
             $table->increments('id')->unsigned();
-            $table->integer('lancamento_id')->unsigned();
+            $table->integer('lancamento_id')->unsigned()->nullable();
             $table->foreign('lancamento_id')
                     ->references('id')
                     ->on('lancamentos');
+            $table->integer('fatura_id')->unsigned()->nullable();
+            $table->foreign('fatura_id')
+                    ->references('id')
+                    ->on('faturas');
             $table->integer('conta_id')->unsigned();
             $table->foreign('conta_id')
                     ->references('id')

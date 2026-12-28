@@ -25,11 +25,11 @@ return new class extends Migration
             $table->foreign('plano_conta_id')
                     ->references('id')
                     ->on('plano_contas');
-            $table->integer('conta_id')->unsigned();
+            $table->integer('conta_id')->unsigned()->nullable();
             $table->foreign('conta_id')
                     ->references('id')
                     ->on('contas');
-            $table->integer('participante_id')->unsigned();
+            $table->integer('participante_id')->unsigned()->nullable();
             $table->foreign('participante_id')
                     ->references('id')
                     ->on('participantes');
@@ -38,8 +38,8 @@ return new class extends Migration
             $table->date('data_pagamento')->nullable();           
             $table->string('descricao',255);
             $table->double('valor',10,2);
-            $table->double('desconto',10,2)->nullable();
-            $table->double('acrescimo',10,2)->nullable();
+            $table->double('desconto',10,2)->nullable()->default(0);
+            $table->double('acrescimo',10,2)->nullable()->default(0);
             $table->double('valor_realizado',10,2);
             $table->text('observacao')->nullable();            
             $table->boolean('consolidada')->default(0);
